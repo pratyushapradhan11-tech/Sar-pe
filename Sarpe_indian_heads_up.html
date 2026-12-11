@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#c2185b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sar Pe</title>
+<meta name="claude:search" content="Sar Pe is a Heads Up style party guessing game with Indian word decks: Taarak Mehta Ka Ooltah Chashmah characters, Indian food, states, dances, clothes, movie dialogues, movies, film stars and singers. Hold the phone on your forehead in landscape, friends give clues, tilt up for correct and down to pass, with a choosable timer and sounds. Light Lato type on a soft ivory ground with rangoli and mandala motifs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Noto+Sans+Devanagari:wght@300;400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f1,#1a1216);--ink:light-dark(#2b1a20,#f6ece6);--soft:light-dark(#7a6168,#bfa9b0);--card:light-dark(#fff,#261b20);--line:light-dark(#efe2d6,#3a2a31);--rani:#c2185b;--gold:#f0a028;--ok:#2f9a68;--no:#e0663a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;font-weight:400;overflow-x:clip;-webkit-user-select:none;user-select:none}
+.dev{font-family:"Noto Sans Devanagari",Lato,sans-serif;font-weight:300}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.screen{display:none;min-height:100dvh}.screen.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<style>
+#home{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23c2185b' stroke-opacity='.09' stroke-width='1'%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='15'/%3E%3Cpath d='M44 20Q51 31 44 44Q37 31 44 20ZM44 68Q51 57 44 44Q37 57 44 68ZM20 44Q31 51 44 44Q31 37 20 44ZM68 44Q57 51 44 44Q57 37 68 44Z'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='88' cy='0' r='9'/%3E%3Ccircle cx='0' cy='88' r='9'/%3E%3Ccircle cx='88' cy='88' r='9'/%3E%3C/g%3E%3C/svg%3E");padding-bottom:40px}
+.toran{height:30px;background:radial-gradient(circle at 50% 8px,var(--gold) 7px,transparent 7.5px) 0 0/28px 30px repeat-x,radial-gradient(circle at 50% 20px,var(--rani) 5px,transparent 5.5px) 14px 0/28px 30px repeat-x,linear-gradient(var(--ok),var(--ok)) 0 0/100% 2px no-repeat;opacity:.85}
+.hero{max-width:720px;margin:0 auto;padding:20px 20px 8px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center}
+.hero h1{font-weight:300;font-size:clamp(40px,11vw,56px);line-height:1.05;margin:0;letter-spacing:-.5px}
+.hero h1 span{color:var(--rani)}
+.hero p{margin:8px 0 0;color:var(--soft);font-size:16px}
+.mandala{width:120px;height:120px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cats{max-width:720px;margin:0 auto;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{position:relative;overflow:hidden;text-align:left;border-radius:20px;padding:16px 16px 14px;min-height:132px;color:#fff;background:var(--c);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 6px 18px -10px var(--c);transition:transform .15s}
+.cat:active{transform:scale(.97)}
+.cat .dev{position:absolute;top:8px;right:12px;font-size:30px;opacity:.35;line-height:1.2}
+.cat b{font-weight:400;font-size:19px;line-height:1.2}
+.cat small{opacity:.85;font-size:13px;margin-top:4px}
+.cat::after{content:"";position:absolute;left:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 14px rgba(255,255,255,.05),0 0 0 28px rgba(255,255,255,.04)}
+.how{max-width:720px;margin:14px auto 0;padding:0 20px;color:var(--soft);font-size:15px}
+.how ol{padding-left:20px;margin:6px 0}
+.how h2{font-weight:400;font-size:18px;color:var(--ink);margin:16px 0 4px}
+</style>
+<section id="home" class="screen on">
+  <div class="toran"></div>
+  <header class="hero">
+    <div>
+      <h1>Sar <span>Pe</span></h1>
+      <p>The desi forehead guessing game. Pick a deck, put the phone on your head, and let your friends shout clues.</p>
+    </div>
+    <svg class="mandala" viewBox="-60 -60 120 120" aria-hidden="true">
+      <defs><path id="pt" d="M0-56Q11-36 0-18Q-11-36 0-56Z" fill="none" stroke="#c2185b" stroke-width="1.2"/><path id="pt2" d="M0-40Q7-28 0-18Q-7-28 0-40Z" fill="#f0a028" fill-opacity=".35"/></defs>
+      <g><use href="#pt"/><use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(60)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(150)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(210)"/><use href="#pt" transform="rotate(240)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(300)"/><use href="#pt" transform="rotate(330)"/></g>
+      <g transform="rotate(15)"><use href="#pt2"/><use href="#pt2" transform="rotate(30)"/><use href="#pt2" transform="rotate(60)"/><use href="#pt2" transform="rotate(90)"/><use href="#pt2" transform="rotate(120)"/><use href="#pt2" transform="rotate(150)"/><use href="#pt2" transform="rotate(180)"/><use href="#pt2" transform="rotate(210)"/><use href="#pt2" transform="rotate(240)"/><use href="#pt2" transform="rotate(270)"/><use href="#pt2" transform="rotate(300)"/><use href="#pt2" transform="rotate(330)"/></g>
+      <circle r="16" fill="none" stroke="#2f9a68" stroke-width="1"/><circle r="9" fill="#c2185b" fill-opacity=".8"/><circle r="3" fill="#f0a028"/>
+    </svg>
+  </header>
+  <div class="cats" id="cats"></div>
+  <div class="how">
+    <h2>How to play</h2>
+    <ol>
+      <li>Hold your phone sideways on your forehead, screen facing your friends.</li>
+      <li>They act, hint and shout. You guess.</li>
+      <li>Tilt the phone <b>up</b> when you get it right, <b>down</b> to pass.</li>
+      <li>No tilt sensor? Tap the right side for correct, the left side to pass.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SETUP SHEET ============ -->
+<style>
+#setup{position:fixed;inset:0;z-index:20;background:rgba(20,8,14,.45);display:none;align-items:flex-end;justify-content:center}
+#setup.on{display:flex}
+.sheet{width:100%;max-width:560px;background:var(--card);border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+.sheet h2{font-weight:300;font-size:30px;line-height:1.1;margin:0;color:var(--c)}
+.sheet .sub{color:var(--soft);font-size:14px;margin:4px 0 16px}
+.lbl{font-size:14px;color:var(--soft);margin:12px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);font-size:16px}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);font-size:16px}
+.row:first-of-type{border-top:0}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--c)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.row small{display:block;color:var(--soft);font-size:13px}
+.go{display:block;width:100%;min-height:56px;margin-top:18px;border-radius:28px;background:var(--c);color:#fff;font-size:19px;font-weight:400;letter-spacing:.3px}
+.ghost{display:block;width:100%;min-height:44px;margin-top:6px;color:var(--soft);font-size:15px}
+</style>
+<div id="setup" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet">
+    <div class="grab"></div>
+    <h2 id="sTitle"></h2>
+    <p class="sub" id="sSub"></p>
+    <div class="lbl">Round length</div>
+    <div class="chips" id="times"></div>
+    <div class="lbl">Settings</div>
+    <div>
+      <div class="row"><span>Sounds</span><button class="sw" id="swSound" role="switch" aria-checked="true" aria-label="Sounds"></button></div>
+      <div class="row"><span>Soft tanpura in the background<small>A quiet drone while you play</small></span><button class="sw" id="swDrone" role="switch" aria-checked="true" aria-label="Background tanpura"></button></div>
+      <div class="row"><span>Swap tilt directions<small>Down for correct, up to pass (the classic way)</small></span><button class="sw" id="swSwap" role="switch" aria-checked="false" aria-label="Swap tilt directions"></button></div>
+    </div>
+    <button class="go" id="startBtn">Start game</button>
+    <button class="ghost" id="closeSetup">Back</button>
+  </div>
+</div>
+
+<!-- ============ PLAY ============ -->
+<style>
+#play{position:fixed;inset:0;background:#000;overflow:hidden}
+.stage{position:fixed;inset:0;background:var(--c);color:#fff;display:flex;flex-direction:column;overflow:hidden;transition:background .2s}
+.stage::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08'%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 26Q70 44 60 60Q50 44 60 26ZM60 94Q70 76 60 60Q50 76 60 94ZM26 60Q44 70 60 60Q44 50 26 60ZM94 60Q76 70 60 60Q76 50 94 60Z'/%3E%3Ccircle cx='0' cy='0' r='14'/%3E%3Ccircle cx='120' cy='0' r='14'/%3E%3Ccircle cx='0' cy='120' r='14'/%3E%3Ccircle cx='120' cy='120' r='14'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+@media (orientation:portrait){.stage{inset:auto;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;transform:translate(-50%,-50%) rotate(90deg)}}
+.stage.ok{background:var(--ok)}.stage.no{background:var(--no)}
+.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-left));font-size:16px;gap:12px}
+.bar .x{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.16);font-size:22px;line-height:44px}
+.clock{font-size:26px;font-weight:300;font-variant-numeric:tabular-nums;min-width:70px;text-align:center;padding:2px 14px;border-radius:20px;background:rgba(255,255,255,.14)}
+.clock.hurry{background:#fff;color:var(--c);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.track{position:relative;z-index:2;height:3px;margin:10px 16px 0;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#fff;width:100%;transition:width .25s linear}
+.mid{position:relative;z-index:1;pointer-events:none;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7vmax}
+.word{font-weight:400;font-size:clamp(30px,10vmin,96px);line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.word.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.hint{font-size:clamp(15px,3.6vmin,22px);font-weight:300;opacity:.9;margin-top:12px}
+.big{font-size:clamp(70px,30vmin,200px);font-weight:300;line-height:1}
+.taps{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:1fr 1fr}
+.taps button{position:relative}
+.taps span{position:absolute;bottom:14px;font-size:14px;opacity:.75;padding:6px 14px;border-radius:16px;background:rgba(0,0,0,.14)}
+.taps .l span{left:16px}.taps .r span{right:16px}
+.sensor{font-size:14px;opacity:.85;margin-top:14px;max-width:520px}
+</style>
+<section id="play" class="screen">
+  <div class="stage" id="stage">
+    <div class="bar">
+      <button class="x" id="quit" aria-label="Quit">×</button>
+      <span id="pCat"></span>
+      <span class="clock" id="clock">0:60</span>
+      <span id="pScore" style="min-width:60px;text-align:right">0</span>
+    </div>
+    <div class="track"><i id="trk"></i></div>
+    <div class="taps" id="taps"><button class="l" id="tapPass" aria-label="Pass"><span>Pass</span></button><button class="r" id="tapOk" aria-label="Correct"><span>Correct</span></button></div>
+    <div class="mid" id="mid"></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<style>
+#done{padding-bottom:30px}
+.rhead{background:var(--c);color:#fff;padding:24px 20px 28px;text-align:center;position:relative;overflow:hidden}
+.rhead::before{content:"";position:absolute;inset:0;background-image:inherit}
+.rhead .n{font-size:88px;font-weight:300;line-height:1}
+.rhead p{margin:6px 0 0;font-size:17px;opacity:.92}
+.rhead h2{margin:0 0 6px;font-weight:300;font-size:20px;opacity:.9}
+.lists{max-width:720px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lists section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.lists h3{margin:0 0 8px;font-weight:400;font-size:16px}
+.lists ul{list-style:none;margin:0;padding:0}
+.lists li{padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+.lists li:first-child{border-top:0}
+.okc{color:var(--ok)}.noc{color:var(--no)}
+.acts{max-width:560px;margin:0 auto;padding:0 16px}
+</style>
+<section id="done" class="screen">
+  <div class="toran"></div>
+  <div class="rhead" id="rhead"><h2 id="rCat"></h2><div class="n" id="rN">0</div><p id="rMsg"></p></div>
+  <div class="lists"><section><h3 class="okc" id="rOkH">Got it</h3><ul id="rOk"></ul></section><section><h3 class="noc" id="rNoH">Passed</h3><ul id="rNo"></ul></section></div>
+  <div class="acts"><button class="go" id="again">Play again</button><button class="ghost" id="home2">Choose another deck</button></div>
+</section>
+
+<script>
+{
+const S=s=>[...new Set(s.split('|').map(x=>x.trim()).filter(Boolean))];
+const main=w=>w.split('~')[0],sub2=w=>w.split('~')[1]||'';
+const CATS=[
+{id:'tmkoc',name:'Taarak Mehta Ka Ooltah Chashmah',short:'TMKOC',dev:'गोकुलधाम',c:'#c4601a',sub:'Gokuldham ke log, places and famous lines',words:S(`Jethalal|Daya Ben|Tapu|Champaklal|Bapuji|Taarak Mehta|Anjali Mehta|Bhide|Aatmaram Tukaram Bhide|Madhavi Bhide|Sonu|Dr. Hathi|Komal Hathi|Goli|Roshan Singh Sodhi|Roshan Bhabhi|Gogi|Iyer|Babita Ji|Popatlal|Abdul|Chalu Pandey|Inspector Pandey|Bagha|Nattu Kaka|Bawri|Sundarlal|Pinku|Rita Reporter|Tapu Sena|Gokuldham Society|Gada Electronics|Abdul's Soda Shop|Society Clubhouse|Mahila Mandal|Purush Mandal|Ekmev Secretary|Soda party|Fafda Jalebi|Daya's Garba|Hey Maa Mataji|Ae Pagal Aurat|Nonsense|Tapu ke Papa|Duniya hila dunga|Bhide's scooter|Popatlal's umbrella|Popatlal's wedding|Jethalal's Shop|Sundar Veera|Bapuji's stick|Taarak's diary|Jethalal's mobile|Ganpati Utsav in Gokuldham|Navratri in Gokuldham|Holi in Gokuldham|Tuition classes of Bhide|Madhavi's Achaar Papad|Sodhi's party|Iyer the scientist|Babita's dance|Hathi Bhai's Khichdi|Jethalal's Sala|Toofan Express (Popatlal's paper)|Gokuldham ka Gate|Jethalal's Sasur|Daya's Mummy|Tapu's Cricket|Society Meeting|Jethalal and Babita|Bhide and Jethalal fight|Taarak and Jethalal friendship|Dilip Joshi|Disha Vakani|Shailesh Lodha|Munmun Dutta|Amit Bhatt|Bhavya Gandhi|Raj Anadkat|Mandar Chandwadkar|Sonalika Joshi|Tanuj Mahashabde|Shyam Pathak|Ghanshyam Nayak|Tanmay Vekaria|Sharad Sankla|Asit Kumarr Modi|Nirmal Soni|Ambika Ranjankar|Jennifer Mistry|Neha Mehta|Gurucharan Singh|Mayur Vakani|Kush Shah|Samay Shah|Palak Sindhwani|Nidhi Bhanushali|Jheel Mehta|Sachin Shroff|Monika Bhadoriya|Dayashankar Pandey`)},
+{id:'food',name:'Indian Food',short:'Food',dev:'खाना',c:'#c2185b',sub:'Street food, thalis, mithai and more',words:S(`Butter Chicken|Paneer Tikka|Masala Dosa|Idli|Vada Pav|Pav Bhaji|Pani Puri|Samosa|Chole Bhature|Rajma Chawal|Biryani|Dal Makhani|Palak Paneer|Aloo Paratha|Gulab Jamun|Jalebi|Rasgulla|Kheer|Gajar ka Halwa|Besan Ladoo|Kaju Katli|Dhokla|Khandvi|Thepla|Poha|Upma|Uttapam|Medu Vada|Sambar|Rasam|Bhel Puri|Sev Puri|Dahi Puri|Kachori|Aloo Tikki|Papdi Chaat|Momos|Maggi|Masala Chai|Filter Coffee|Lassi|Nimbu Pani|Jaljeera|Kulfi|Falooda|Rabri|Malpua|Sandesh|Rasmalai|Mysore Pak|Soan Papdi|Peda|Barfi|Modak|Puran Poli|Misal Pav|Dabeli|Sabudana Khichdi|Khichdi|Kadhi Chawal|Pakora|Paneer Butter Masala|Kadai Paneer|Shahi Paneer|Malai Kofta|Matar Paneer|Aloo Gobi|Baingan Bharta|Bhindi Masala|Dum Aloo|Chana Masala|Sarson da Saag|Makki di Roti|Butter Naan|Garlic Naan|Tandoori Roti|Rumali Roti|Amritsari Kulcha|Puri Sabzi|Chapati|Tandoori Chicken|Chicken Tikka|Chicken 65|Rogan Josh|Fish Curry|Prawn Curry|Keema Pav|Seekh Kebab|Galouti Kebab|Nihari|Haleem|Hyderabadi Biryani|Egg Curry|Mutton Curry|Litti Chokha|Dal Baati Churma|Gatte ki Sabzi|Pongal|Appam|Puttu|Avial|Bisi Bele Bath|Curd Rice|Lemon Rice|Neer Dosa|Rava Dosa|Pesarattu|Mysore Bonda|Banana Chips|Murukku|Chakli|Mathri|Aloo Bhujia|Papad|Mango Pickle|Raita|Coconut Chutney|Kathi Roll|Frankie|Gobi Manchurian|Chilli Paneer|Hakka Noodles|Shrikhand|Basundi|Payasam|Mishti Doi|Gujiya|Ghevar|Agra Petha|Chikki|Halwa Puri|Gobi Paratha|Dal Tadka|Jeera Rice|Veg Pulao|Bombay Sandwich|Undhiyu|Khakhra|Fafda|Gujarati Thali|Dahi Vada|Ragda Pattice|Moong Dal Halwa|Sooji Halwa|Motichoor Ladoo|Kalakand|Imarti|Rasmalai Cake|Thandai|Aam Panna|Sugarcane Juice|Coconut Water|Bhutta|Chana Jor Garam|Jhalmuri|Fish Fry|Kosha Mangsho|Luchi|Chicken Biryani|Paneer Bhurji|Anda Bhurji|Masala Omelette|Bread Pakora|Chole Kulche|Pindi Chole|Aloo Puri|Idiyappam|Kerala Parotta|Chicken Chettinad|Tamarind Rice|Mirchi Bajji|Onion Pakoda|Shahi Tukda|Phirni|Kesar Pista Kulfi|Rose Sharbat|Buttermilk|Ghee Roast Dosa`)},
+{id:'states',name:'Indian States',short:'States',dev:'राज्य',c:'#16707a',sub:'All 28 states and 8 union territories',words:S(`Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal Pradesh|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Andaman and Nicobar Islands|Chandigarh|Dadra and Nagar Haveli and Daman and Diu|Delhi|Jammu and Kashmir|Ladakh|Lakshadweep|Puducherry`)},
+{id:'dance',name:'Indian Dances',short:'Dances',dev:'नृत्य',c:'#6c3b8f',sub:'Classical and folk dances from every corner',words:S(`Bharatanatyam|Kathak|Kathakali|Kuchipudi|Odissi|Manipuri|Mohiniyattam|Sattriya|Bhangra|Giddha|Garba|Dandiya Raas|Ghoomar|Kalbelia|Lavani|Koli Dance|Bihu|Chhau|Yakshagana|Theyyam|Kolattam|Dollu Kunitha|Cheraw (Bamboo Dance)|Rouf|Nati|Jhumar|Karma Dance|Santhali Dance|Gaur Maria|Panthi|Raut Nacha|Hojagiri|Kummi|Karagattam|Kavadi Attam|Mayilattam|Oyilattam|Thiruvathirakali|Fugdi|Dekhni|Dhangari Gaja|Tamasha|Dhol Cholom|Thang-Ta|Pung Cholom|Bagurumba|Jhumur|Sambalpuri Dance|Gotipua|Dalkhai|Ghumura|Matki Dance|Rai Dance|Tera Taali|Chari Dance|Kachhi Ghodi|Bhavai|Malwai Giddha|Luddi|Dhamal|Jhijhiya|Domkach|Raas Leela|Bollywood Dance|Chakri|Perini Shivatandavam|Dhimsa|Lambadi|Bathukamma|Siddi Dhamal|Oppana|Margamkali|Ottamthullal|Sua Nacha|Hulivesha (Tiger Dance)|Bhoota Kola|Cham Mask Dance|Yak Dance|Wangala|Nongkrem|Chang Lo|Ponung|Solakia|Dumhal|Kud Dance|Jabro|Shad Suk Mynsiem|Lai Haraoba|Bardo Chham|Singhi Chham|Tippani|Hudo|Padayani|Kalaripayattu Dance|Dandiya|Nautanki|Ras Garba|Mardani Khel|Thabal Chongba|Bhangra Disco|Kolkali|Puli Kali|Kaikottikali|Karakam|Devarattam|Bamboo Dance|Jhoomar|Kikli|Saang|Phag Dance|Khoria|Dangi|Tarpa Dance|Bihu Husori`)},
+{id:'clothes',name:'Indian Clothes',short:'Clothes',dev:'पोशाक',c:'#a8323e',sub:'Drapes, weaves, footwear and finery',words:S(`Saree|Lehenga Choli|Salwar Kameez|Kurta|Kurti|Pyjama|Dhoti|Lungi|Sherwani|Nehru Jacket|Bandhgala|Achkan|Jodhpuri Suit|Pathani Suit|Anarkali|Sharara|Gharara|Patiala Salwar|Churidar|Dupatta|Chunri|Odhni|Ghagra|Mundu|Kasavu Saree|Veshti|Angavastram|Pagdi|Safa|Turban|Gandhi Topi|Pheran|Mekhela Chador|Phanek|Kurta Pyjama|Banarasi Saree|Kanjeevaram Saree|Paithani|Chanderi|Patola|Bandhani|Leheriya|Chikankari|Phulkari|Kalamkari|Ikat|Pochampally|Sambalpuri Saree|Baluchari|Tant Saree|Muga Silk|Pashmina Shawl|Kullu Shawl|Mojari|Jutti|Kolhapuri Chappal|Paduka|Nauvari Saree|Half Saree|Pattu Pavadai|Kediyu|Chaniya Choli|Angrakha|Bandi|Jhabla|Dhoti Kurta|Blouse|Petticoat|Pallu|Khadi|Kantha Stitch|Zardozi|Gota Patti|Mirror Work|Ajrakh|Bagh Print|Bhagalpuri Silk|Mysore Silk|Maheshwari Saree|Kota Doria|Jamdani|Gamcha|Ghunghat|Maang Tikka|Jhumka|Bangles|Payal|Kamarbandh|Nath|Mangalsutra|Gajra|Bindi|Mehendi|Kada|Indo-Western|Dhoti Pants|Palazzo|Shalwar|Kashmiri Kurta|Coorgi Saree|Rajasthani Poshak|Lugda|Jacket Kurta|Stole|Shawl|Jodhpurs|Saafa Pagdi|Mysore Peta|Assamese Gamosa|Lambani Dress|Toda Embroidery Shawl|Naga Shawl|Kutchi Embroidery`)},
+{id:'dialogues',name:'Movie Dialogues',short:'Dialogues',dev:'डायलॉग',c:'#2f5d8a',sub:'Filmy lines everyone knows. Act them out!',words:S(`Kitne aadmi the?~Sholay|Holi kab hai, kab hai Holi?~Sholay|Jo darr gaya, samjho mar gaya~Sholay|Yeh haath mujhe de de Thakur~Sholay|Itna sannata kyun hai bhai?~Sholay|Basanti, in kutton ke saamne mat naachna~Sholay|Hum angrezon ke zamaane ke jailer hain~Sholay|Arre o Sambha!~Sholay|Ab tera kya hoga Kaliya?~Sholay|Bahut yaarana lagta hai~Sholay|Chal Dhanno, Basanti ki izzat ka sawaal hai~Sholay|Kitna inaam rakhe hai sarkar hum par?~Sholay|Tumhara naam kya hai Basanti?~Sholay|Mere paas maa hai~Deewar|Main aaj bhi phenke hue paise nahi uthata~Deewar|Aaj khush toh bahut hoge tum~Deewar|Mogambo khush hua~Mr. India|Don ko pakadna mushkil hi nahi, namumkin hai~Don|Rishte mein toh hum tumhare baap lagte hain~Shahenshah|Hum jahan khade ho jaate hain, line wahi se shuru hoti hai~Kaalia|Pushpa, I hate tears~Amar Prem|Babumoshai, zindagi badi honi chahiye, lambi nahi~Anand|Hum sab toh rangmanch ki kathputliyan hain~Anand|Jinke ghar sheeshe ke hote hain, woh doosron pe patthar nahi phenka karte~Waqt|Yeh police station hai, tumhare baap ka ghar nahi~Zanjeer|I can talk English, I can walk English~Namak Halaal|Aadmi life mein do hich time bhaagta hai~Amar Akbar Anthony|Vijay Dinanath Chauhan, poora naam~Agneepath|Mard ko dard nahi hota~Mard|Kutte, kamine, main tera khoon pee jaunga~Dharmendra classic|Khamosh!~Shatrughan Sinha|Jhakaas!~Anil Kapoor|Tareekh pe tareekh~Damini|Dhai kilo ka haath~Damini|Balwant Rai ke kutton~Ghayal|Saala ek machhar aadmi ko hijda bana deta hai~Yashwant|Inhe zameen par mat utariyega, maile ho jayenge~Pakeezah|Kaun kambakht hai jo bardaasht karne ke liye peeta hai~Devdas|Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain~DDLJ|Jaa Simran jaa, jee le apni zindagi~DDLJ|Palat!~DDLJ|Rahul, naam toh suna hi hoga~Dil To Pagal Hai|Kuch kuch hota hai Rahul, tum nahi samjhoge~Kuch Kuch Hota Hai|Pyaar dosti hai~Kuch Kuch Hota Hai|Keh diya na, bas keh diya~Kabhi Khushi Kabhie Gham|Parampara, pratishtha, anushasan~Mohabbatein|Haar kar jeetne wale ko baazigar kehte hain~Baazigar|I love you K-K-K-Kiran~Darr|Mere Karan Arjun aayenge~Karan Arjun|Dosti ka ek usool hai madam: no sorry, no thank you~Maine Pyar Kiya|Picture abhi baaki hai mere dost~Om Shanti Om|Ek chutki sindoor ki keemat tum kya jaano Ramesh babu~Om Shanti Om|Puri kaynaat usse tumse milane mein lag jaati hai~Om Shanti Om|Don ka intezaar toh gyarah mulkon ki police kar rahi hai~Don (2006)|Sattar minute hai tumhare paas~Chak De! India|Main apni favourite hoon~Jab We Met|Main udna chahta hoon, daudna chahta hoon~Yeh Jawaani Hai Deewani|Don't underestimate the power of a common man~Chennai Express|Crime Master Gogo naam hai mera~Andaz Apna Apna|Teja main hoon, mark idhar hai~Andaz Apna Apna|Galti se mistake ho gaya~Andaz Apna Apna|Do dost ek pyaale se chai piyenge~Andaz Apna Apna|Utha le re baba~Hera Pheri|Yeh Baburao ka style hai~Hera Pheri|25 din mein paisa double~Hera Pheri|Khopdi tod saale ka~Hera Pheri|Control Uday, control!~Welcome|Tension lene ka nahi, sirf dene ka~Munna Bhai MBBS|Jaadu ki jhappi~Munna Bhai MBBS|Bole toh~Munna Bhai MBBS|Get well soon~Lage Raho Munna Bhai|All is well~3 Idiots|Kaabil bano, kaamyabi jhak maar ke peeche aayegi~3 Idiots|Thappad se darr nahi lagta sahab, pyaar se lagta hai~Dabangg|Hum yahan ke Robin Hood hain, Robin Hood Pandey~Dabangg|Ek baar jo maine commitment kar di, phir main khud ki bhi nahi sunta~Wanted|Mujh par ek ehsaan karna, ki mujh par koi ehsaan na karna~Bodyguard|Mere baare mein itna mat sochna, dil mein aata hoon samajh mein nahi~Kick|Don't angry me!~Rowdy Rathore|Aata majhi satakli~Singham|Tumse na ho payega~Gangs of Wasseypur|Baap ka, dada ka, bhai ka, sabka badla lega re tera Faizal~Gangs of Wasseypur|Keh ke lenge~Gangs of Wasseypur|Mhari chhoriyan chhoron se kam hai ke?~Dangal|Chaugna lagaan dena padega~Lagaan|Hindustan zindabad tha, zindabad hai aur zindabad rahega~Gadar|How's the josh?~Uri|Yeh naya Hindustan hai, ghar mein ghusega bhi aur maarega bhi~Uri|Yeh dil maange more~Shershaah|Apna time aayega~Gully Boy|Baniye ka dimaag aur miyanbhai ki daring~Raees|Bete ko haath lagaane se pehle baap se baat kar~Jawan|Party Pathaan ke ghar pe rakhoge toh Pathaan toh aayega hi~Pathaan|Bajirao ne Mastani se mohabbat ki hai, ayyashi nahi~Bajirao Mastani|Main hoon na~Main Hoon Na|2 aur 3 October~Drishyam|O Stree, kal aana~Stree|Katappa ne Baahubali ko kyun maara?~Baahubali|Jai Mahishmati~Baahubali|Pushpa, jhukega nahi saala~Pushpa|Flower nahi, fire hai main~Pushpa|Violence, violence, violence. I don't like it, but violence likes me~KGF Chapter 2|Salaam Rocky Bhai~KGF|Mind it!~Rajinikanth|Naan oru thadavai sonna, nooru thadavai sonna maadiri~Baasha|Dhoop!~Koi... Mil Gaya|Wrong number~PK|Salim tujhe marne nahi dega~Mughal-e-Azam`)},
+{id:'movies',name:'Indian Movies',short:'Movies',dev:'फ़िल्में',c:'#8e3b2a',sub:'Blockbusters and classics, old and new',words:S(`Sholay|Deewar|Zanjeer|Don|Amar Akbar Anthony|Mughal-e-Azam|Mother India|Pyaasa|Guide|Anand|Golmaal|Chupke Chupke|Mr. India|Qayamat Se Qayamat Tak|Maine Pyar Kiya|Hum Aapke Hain Koun..!|Dilwale Dulhania Le Jayenge|Kuch Kuch Hota Hai|Dil To Pagal Hai|Kabhi Khushi Kabhie Gham|Lagaan|Dil Chahta Hai|Devdas|Kal Ho Naa Ho|Munna Bhai MBBS|Lage Raho Munna Bhai|Swades|Rang De Basanti|Taare Zameen Par|Jab We Met|Om Shanti Om|Chak De! India|3 Idiots|Ghajini|Rab Ne Bana Di Jodi|Dabangg|Zindagi Na Milegi Dobara|Rockstar|Barfi!|Kahaani|Gangs of Wasseypur|Queen|PK|Bajrangi Bhaijaan|Piku|Dangal|Sultan|Baahubali|Baahubali 2|KGF|RRR|Pushpa|Kantara|Jawan|Pathaan|Animal|Stree|Stree 2|Andhadhun|Badhaai Ho|Gully Boy|Uri|Shershaah|Kabir Singh|War|Tanhaji|Drishyam|12th Fail|Laapataa Ladies|Rocky Aur Rani Kii Prem Kahaani|Gadar|Gadar 2|Border|Hera Pheri|Phir Hera Pheri|Andaz Apna Apna|Jo Jeeta Wohi Sikandar|Baazigar|Darr|Karan Arjun|Raja Hindustani|Hum Saath-Saath Hain|Taal|Kaho Naa... Pyaar Hai|Mohabbatein|Koi... Mil Gaya|Krrish|Dhoom|Main Hoon Na|Veer-Zaara|Black|Bunty Aur Babli|Fanaa|Welcome|Bhool Bhulaiyaa|Singham|Ek Tha Tiger|Chennai Express|Yeh Jawaani Hai Deewani|Bhaag Milkha Bhaag|Haider|Bajirao Mastani|Padmaavat|Tumbbad|Article 15|Super 30|Chhichhore|Kesari|Raazi|Pad Man|Toilet: Ek Prem Katha|Sanju|Dil Se|Bombay|Roja|Enthiran|Sivaji|Baasha|Vikram|Jailer|Premam|Manjummel Boys|Sairat|Pather Panchali|Arjun Reddy|Magadheera|Eega|Dil Dhadakne Do|Wake Up Sid|Kapoor & Sons|Vicky Donor|Dum Laga Ke Haisha|Bareilly Ki Barfi|Tanu Weds Manu|Jolly LLB|Special 26|A Wednesday|Hum Tum|Salaam Namaste|Jodhaa Akbar|Bodyguard|Kick|Wanted|Rowdy Rathore|Housefull|Dhamaal|Judwaa|Coolie No. 1|Hero No. 1|Biwi No. 1|Hum Dil De Chuke Sanam|Chalte Chalte|Kabhi Alvida Naa Kehna|Rehnaa Hai Terre Dil Mein|Dhadkan|Satya|Company|Rangeela|Chandni|Silsila|Kabhi Kabhie|Namak Halaal|Agneepath|Kaalia|Shahenshah|Coolie|Sharaabi|Bobby|Aradhana|Amar Prem|Kati Patang|Padosan|Sangam|Shree 420|Awaara|Mera Naam Joker|Pakeezah|Umrao Jaan|Chalti Ka Naam Gaadi|Jaane Bhi Do Yaaro|Masoom|Mr. Natwarlal|Tezaab|Ram Lakhan|Khalnayak|Ghayal|Damini|Karz|Qurbani|Disco Dancer|Chashme Buddoor|Angoor|Baton Baton Mein|Mughal-e-Azam|Raees|Dilwale|Fan|Bhool Bhulaiyaa 2|Golmaal: Fun Unlimited|Hindi Medium|Delhi Belly|Tamasha|Highway|Rockstar|Ae Dil Hai Mushkil|Brahmastra|Dunki|Tiger 3|Fighter|Kalki 2898 AD|Salaar|Bhediya|Lootera|Udaan|Masaan|Newton|Mission Kashmir`)},
+{id:'stars',name:'Indian Film Stars',short:'Stars',dev:'सितारे',c:'#7a2f5e',sub:'Legends of the golden era to today’s superstars',words:S(`Dilip Kumar|Raj Kapoor|Dev Anand|Madhubala|Nargis|Meena Kumari|Waheeda Rehman|Vyjayanthimala|Guru Dutt|Rajesh Khanna|Amitabh Bachchan|Dharmendra|Hema Malini|Jaya Bachchan|Rekha|Zeenat Aman|Parveen Babi|Shashi Kapoor|Shammi Kapoor|Rishi Kapoor|Vinod Khanna|Jeetendra|Mithun Chakraborty|Sridevi|Madhuri Dixit|Anil Kapoor|Sanjay Dutt|Jackie Shroff|Sunny Deol|Govinda|Juhi Chawla|Shah Rukh Khan|Salman Khan|Aamir Khan|Akshay Kumar|Ajay Devgn|Kajol|Karisma Kapoor|Raveena Tandon|Aishwarya Rai|Rani Mukerji|Preity Zinta|Hrithik Roshan|Saif Ali Khan|Kareena Kapoor|Abhishek Bachchan|Shahid Kapoor|Priyanka Chopra|Deepika Padukone|Katrina Kaif|Anushka Sharma|Ranbir Kapoor|Ranveer Singh|Alia Bhatt|Varun Dhawan|Vidya Balan|Kangana Ranaut|Sonam Kapoor|Shraddha Kapoor|Ayushmann Khurrana|Rajkummar Rao|Vicky Kaushal|Kartik Aaryan|Kiara Advani|Taapsee Pannu|Kriti Sanon|Sara Ali Khan|Janhvi Kapoor|Tiger Shroff|Sidharth Malhotra|Nawazuddin Siddiqui|Pankaj Tripathi|Irrfan Khan|Manoj Bajpayee|Naseeruddin Shah|Om Puri|Shabana Azmi|Smita Patil|Sushant Singh Rajput|Rajinikanth|Kamal Haasan|Chiranjeevi|Mohanlal|Mammootty|Prabhas|Allu Arjun|Ram Charan|Jr NTR|Mahesh Babu|Vijay|Ajith Kumar|Yash|Dhanush|Samantha Ruth Prabhu|Nayanthara|Rashmika Mandanna|Fahadh Faasil|Vijay Sethupathi|Amrish Puri|Pran|Prem Chopra|Shatrughan Sinha|Johnny Lever|Paresh Rawal|Kader Khan|Anupam Kher|Boman Irani|Mehmood|Sharmila Tagore|Mumtaz|Asha Parekh|Saira Banu|Nutan|Tabu|Urmila Matondkar|Sonali Bendre|Manisha Koirala|Bobby Deol|Arjun Rampal|John Abraham|Emraan Hashmi|Farhan Akhtar|Nana Patekar|Suniel Shetty|Sanjeev Kumar|Amol Palekar|Farooq Shaikh|Raaj Kumar|Feroz Khan|Jaya Prada|Meenakshi Seshadri|Dimple Kapadia|Neetu Singh|Moushumi Chatterjee|Bhumi Pednekar|Ananya Panday|Triptii Dimri|Sai Pallavi|Keerthy Suresh|Kiccha Sudeep|Rishab Shetty|Puneeth Rajkumar|Suriya|Vikram|Nagarjuna|Venkatesh|Balakrishna|Pawan Kalyan|Raj Babbar|Helen|Bindu|Aruna Irani|Farida Jalal|Rati Agnihotri|Padmini Kolhapure`)},
+{id:'singers',name:'Indian Singers',short:'Singers',dev:'गायक',c:'#5a4fb0',sub:'Voices from Lata ji to Arijit',words:S(`Lata Mangeshkar|Asha Bhosle|Mohammed Rafi|Kishore Kumar|Mukesh|Manna Dey|Geeta Dutt|Hemant Kumar|Talat Mahmood|K. L. Saigal|Shamshad Begum|Suman Kalyanpur|Kumar Sanu|Udit Narayan|Alka Yagnik|Kavita Krishnamurthy|Anuradha Paudwal|Sadhana Sargam|S. P. Balasubrahmanyam|K. J. Yesudas|K. S. Chithra|S. Janaki|Hariharan|Sonu Nigam|Shaan|KK|Abhijeet Bhattacharya|Sukhwinder Singh|Kailash Kher|Shankar Mahadevan|Sunidhi Chauhan|Shreya Ghoshal|Kunal Ganjawala|Mohit Chauhan|Arijit Singh|Neha Kakkar|Jubin Nautiyal|Armaan Malik|Darshan Raval|Badshah|Yo Yo Honey Singh|Diljit Dosanjh|Guru Randhawa|B Praak|Vishal Mishra|Palak Muchhal|Shilpa Rao|Monali Thakur|Kanika Kapoor|Jonita Gandhi|Neeti Mohan|Benny Dayal|Javed Ali|A. R. Rahman|Lucky Ali|Daler Mehndi|Mika Singh|Gurdas Maan|Jagjit Singh|Pankaj Udhas|Anup Jalota|Bhupen Hazarika|Usha Uthup|Hans Raj Hans|Ankit Tiwari|Papon|Amit Trivedi|Vishal Dadlani|Shekhar Ravjiani|Salim Merchant|Sid Sriram|Anirudh Ravichander|Devi Sri Prasad|King|Divine|Raftaar|AP Dhillon|Sidhu Moose Wala|Karan Aujla|Shubh|Prateek Kuhad|Falguni Pathak|Altaf Raja|Babul Supriyo|Bappi Lahiri|R. D. Burman|Amit Kumar|Suresh Wadkar|Nitin Mukesh|Mahendra Kapoor|Bhupinder Singh|Bhimsen Joshi|M. S. Subbulakshmi|Asees Kaur|Tulsi Kumar|Dhvani Bhanushali|Harshdeep Kaur|Mame Khan|Jasleen Royal|Sachet Tandon|Parampara Thakur|Stebin Ben|Yasser Desai|Nakash Aziz|Aditya Narayan|Shalmali Kholgade|Ila Arun|Kavita Seth|Rekha Bhardwaj|Richa Sharma|Hard Kaur|Sukhbir|Shankar-Ehsaan-Loy|Vishal-Shekhar|Sajid-Wajid|Himesh Reshammiya|Anu Malik|Pritam|Mithoon|Sonu Kakkar|Tony Kakkar|Payal Dev|Aastha Gill|Dhanda Nyoliwala|Seedhe Maut|Hanumankind`)}
+];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('sarpe.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sarpe.'+k,JSON.stringify(v))}catch(e){}}};
+const TIMES=[30,60,90,120,180];
+let opt={time:store.get('time',60),sound:store.get('sound',true),drone:store.get('drone',true),swap:store.get('swap',false)};
+let cat=null;
+
+/* ---------- home ---------- */
+$('cats').innerHTML=CATS.map(c=>`<button class="cat" style="--c:${c.c}" data-id="${c.id}"><span class="dev">${c.dev}</span><b>${c.id==='tmkoc'?'Taarak Mehta':c.name}</b><small>${c.id==='tmkoc'?'Ka Ooltah Chashmah · ':''}${c.words.length} cards</small></button>`).join('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)openSetup(b.dataset.id)});
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo(0,0)}
+
+/* ---------- setup ---------- */
+function openSetup(id){cat=CATS.find(c=>c.id===id);const sh=$('sheet');sh.style.setProperty('--c',cat.c);$('sTitle').textContent=cat.name;$('sSub').textContent=cat.sub+' · '+cat.words.length+' cards';renderTimes();syncSw();$('setup').classList.add('on')}
+function renderTimes(){$('times').innerHTML=TIMES.map(t=>`<button class="chip${t===opt.time?' on':''}" data-t="${t}">${t<60?t+' sec':t%60?(t/60).toFixed(1).replace('.5','½')+' min':(t/60)+' min'}</button>`).join('')}
+$('times').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;opt.time=+b.dataset.t;store.set('time',opt.time);renderTimes()});
+function syncSw(){$('swSound').setAttribute('aria-checked',opt.sound);$('swDrone').setAttribute('aria-checked',opt.drone);$('swSwap').setAttribute('aria-checked',opt.swap)}
+[['swSound','sound'],['swDrone','drone'],['swSwap','swap']].forEach(([id,k])=>$(id).addEventListener('click',()=>{opt[k]=!opt[k];store.set(k,opt[k]);syncSw()}));
+$('closeSetup').onclick=()=>$('setup').classList.remove('on');
+$('setup').addEventListener('click',e=>{if(e.target.id==='setup')$('setup').classList.remove('on')});
+
+/* ---------- deck: avoid repeats across games ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(c){let seen=store.get('seen.'+c.id,[]);seen=seen.filter(w=>c.words.includes(w));let fresh=c.words.filter(w=>!seen.includes(w));if(fresh.length<8){seen=[];fresh=c.words.slice()}store.set('seen.'+c.id,seen);return shuffle(fresh).concat(shuffle(c.words.filter(w=>!fresh.includes(w))))}
+function markSeen(w){const k='seen.'+cat.id;const s=store.get(k,[]);if(!s.includes(w)){s.push(w);store.set(k,s)}}
+
+/* ---------- audio ---------- */
+let ac=null,master=null;
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination)}catch(e){ac=null}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function tone(f,t,d,type='sine',g=.2,f2){if(!ac||!opt.sound)return;const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+t+d);v.gain.setValueAtTime(0,ac.currentTime+t);v.gain.linearRampToValueAtTime(g,ac.currentTime+t+.01);v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(v);v.connect(master);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}
+const snd={
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.3,'triangle',.22));tone(1568,.3,.5,'sine',.12);tone(2093,.36,.6,'sine',.08);tone(3136,.42,.5,'sine',.05)},
+ no(){if(!ac||!opt.sound)return;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(master);[[311,0,.2],[294,.22,.2],[277,.44,.2],[262,.66,.6]].forEach(([f,t,d],i)=>{const o=ac.createOscillator(),v=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,ac.currentTime+t);if(i===3){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=7;lg.gain.value=8;l.connect(lg);lg.connect(o.frequency);l.start(ac.currentTime+t);l.stop(ac.currentTime+t+d+.1);o.frequency.linearRampToValueAtTime(240,ac.currentTime+t+d)}v.gain.setValueAtTime(0,ac.currentTime+t);v.gain.linearRampToValueAtTime(.16,ac.currentTime+t+.03);v.gain.setValueAtTime(.16,ac.currentTime+t+d-.06);v.gain.linearRampToValueAtTime(0,ac.currentTime+t+d);o.connect(v);v.connect(lp);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)})},
+ tick(u){tone(u?1480:1000,0,.06,'square',u?.08:.05)},
+ beep(){tone(660,0,.18,'sine',.25)},
+ go(){tone(988,0,.35,'sine',.28);tone(1318,.05,.35,'sine',.12)},
+ end(){[[110,.5],[220,.3],[293,.18],[440,.12],[587,.06]].forEach(([f,g])=>tone(f,0,2.6,'sine',g));tone(880,0,.25,'square',.08,440);tone(660,.25,.25,'square',.08,330)}
+};
+let droneT=null;
+function droneStart(){droneStop();if(!ac||!opt.sound||!opt.drone)return;const seq=[196,261.6,261.6,130.8];let i=0;const pl=()=>{const f=seq[i++%4],o=ac.createOscillator(),lp=ac.createBiquadFilter(),v=ac.createGain(),t=ac.currentTime;o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(2200,t);lp.frequency.exponentialRampToValueAtTime(500,t+1.8);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.03,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(lp);lp.connect(v);v.connect(master);o.start(t);o.stop(t+2.3)};pl();droneT=setInterval(pl,620)}
+function droneStop(){clearInterval(droneT);droneT=null}
+let wl=null;
+async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function sleepOk(){try{wl&&wl.release()}catch(e){}wl=null}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- tilt ---------- */
+let z=null,gotTilt=false,armed=false,neutralSince=0;
+function onOri(e){if(e.beta==null||e.gamma==null)return;gotTilt=true;const r=Math.PI/180;z=Math.cos(e.beta*r)*Math.cos(e.gamma*r);tiltCheck()}
+async function askTilt(){try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')return}window.addEventListener('deviceorientation',onOri)}catch(e){}}
+function tiltCheck(){if(z==null)return;const now=performance.now();const neutral=Math.abs(z)<.3;
+ if(G.phase==='ready'){if(neutral){if(!neutralSince)neutralSince=now;else if(now-neutralSince>700)countdown()}else neutralSince=0;return}
+ if(G.phase!=='word')return;
+ if(neutral){armed=true;return}
+ if(!armed)return;
+ const up=z>.55,down=z<-.55;if(!up&&!down)return;
+ armed=false;answer(opt.swap?down:up)}
+
+/* ---------- game ---------- */
+const G={phase:'off',deck:[],i:0,res:[],end:0,timer:null,last:-1};
+const stage=$('stage'),mid=$('mid');
+function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+async function startGame(){audio();wake();await askTilt();$('setup').classList.remove('on');
+ stage.style.setProperty('--c',cat.c);document.querySelector('#play').style.setProperty('--c',cat.c);$('pCat').textContent=cat.short;
+ G.deck=buildDeck(cat);G.i=0;G.res=[];G.phase='ready';neutralSince=0;armed=false;
+ $('clock').textContent=fmt(opt.time);$('clock').classList.remove('hurry');$('trk').style.width='100%';$('pScore').textContent='0';
+ show('play');try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}
+ mid.innerHTML=`<p class="word pop">Place on your forehead</p><p class="hint">Hold the phone sideways, screen facing your friends. The game starts by itself, or tap anywhere.</p><p class="sensor" id="sensor"></p>`;
+ setTimeout(()=>{const s=$('sensor');if(s&&G.phase==='ready')s.textContent=gotTilt?'Tilt sensor ready: up = correct, down = pass'.replace('up = correct, down = pass',opt.swap?'down = correct, up = pass':'up = correct, down = pass'):'Tilt isn’t available in this view, so use taps: right side = correct, left side = pass.'},1200)}
+function countdown(){if(G.phase!=='ready')return;G.phase='count';let n=3;const step=()=>{if(G.phase!=='count')return;if(n>0){mid.innerHTML=`<div class="big word pop">${n}</div><p class="hint">${cat.name}</p>`;snd.beep();n--;setTimeout(step,850)}else{snd.go();begin()}};step()}
+function begin(){G.phase='word';G.end=performance.now()+opt.time*1000;G.last=-1;armed=z==null||Math.abs(z)<.3;droneStart();nextWord();clearInterval(G.timer);G.timer=setInterval(tick,200)}
+function tick(){const left=(G.end-performance.now())/1000;$('clock').textContent=fmt(left);$('trk').style.width=Math.max(0,left/opt.time*100)+'%';const s=Math.ceil(left);
+ if(s<=10&&s>0){$('clock').classList.add('hurry');if(s!==G.last){G.last=s;snd.tick(s<=3);if(s<=3)buzz(30)}}
+ if(left<=0)timeUp()}
+function nextWord(){if(G.i>=G.deck.length){G.deck=G.deck.concat(shuffle(cat.words))}const w=G.deck[G.i];stage.classList.remove('ok','no');mid.innerHTML=`<p class="word pop" id="w"></p><p class="hint" id="wh"></p>`;$('w').textContent=main(w);{const n=main(w).length;$('w').style.fontSize=n>42?'clamp(22px,6.5vmin,60px)':n>24?'clamp(26px,8vmin,78px)':''}$('wh').textContent=sub2(w)}
+function answer(ok){if(G.phase!=='word')return;const w=G.deck[G.i];G.res.push({w,ok});markSeen(w);G.i++;G.phase='fb';
+ $('pScore').textContent=G.res.filter(r=>r.ok).length;stage.classList.add(ok?'ok':'no');
+ mid.innerHTML=`<p class="word pop">${ok?'Correct!':'Pass'}</p><p class="hint" id="fbw"></p>`;$('fbw').textContent=main(w);
+ ok?(snd.ok(),buzz(40)):(snd.no(),buzz([70,50,70]));
+ setTimeout(()=>{if(G.phase!=='fb')return;G.phase='word';nextWord();tiltCheck()},900)}
+function timeUp(){clearInterval(G.timer);if(G.phase==='over')return;const was=G.phase;G.phase='over';droneStop();snd.end();buzz([200,100,300]);
+ if(was==='word'){const w=G.deck[G.i];G.res.push({w,ok:false,cut:true})}
+ stage.classList.remove('ok','no');$('clock').classList.remove('hurry');$('clock').textContent='0:00';
+ mid.innerHTML=`<p class="word pop">Time’s up!</p><p class="hint">Hand the phone back and see your score</p>`;
+ setTimeout(results,2200)}
+function results(){sleepOk();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ const ok=G.res.filter(r=>r.ok),no=G.res.filter(r=>!r.ok);
+ const d=$('done');d.style.setProperty('--c',cat.c);$('rCat').textContent=cat.name;$('rN').textContent=ok.length;
+ $('rMsg').textContent=ok.length>=15?'Shandaar! Absolute legend.':ok.length>=10?'Bahut badhiya! Great round.':ok.length>=5?'Achha khela! Not bad at all.':ok.length>0?'Arre, warm-up round tha.':'Koi baat nahi, try again!';
+ const li=r=>{const e=document.createElement('li');e.textContent=main(r.w)+(r.cut?' (time ran out)':'');return e};
+ $('rOk').replaceChildren(...ok.map(li));$('rNo').replaceChildren(...no.map(li));
+ $('rOkH').textContent='Got it · '+ok.length;$('rNoH').textContent='Passed · '+no.length;
+ if(!ok.length)$('rOk').innerHTML='<li style="color:var(--soft)">None this time</li>';if(!no.length)$('rNo').innerHTML='<li style="color:var(--soft)">Nothing passed. Wah!</li>';
+ show('done')}
+function quit(){sleepOk();clearInterval(G.timer);G.phase='off';droneStop();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}show('home')}
+
+$('startBtn').onclick=startGame;
+$('quit').onclick=e=>{e.stopPropagation();quit()};
+$('tapOk').onclick=()=>{if(G.phase==='ready')return countdown();answer(true)};
+$('tapPass').onclick=()=>{if(G.phase==='ready')return countdown();answer(false)};
+$('again').onclick=()=>{openSetup(cat.id)};
+$('home2').onclick=()=>show('home');
+document.addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;if(G.phase==='ready'&&(e.key===' '||e.key==='Enter'))countdown();if(e.key==='ArrowUp')answer(true);if(e.key==='ArrowDown')answer(false);if(e.key==='Escape')quit()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)droneStop();else if(G.phase!=='off'&&G.phase!=='over'&&$('play').classList.contains('on')){wake();if(G.phase==='word'||G.phase==='fb')droneStart()}});
+}
+</script>
+</body>
+</html>
